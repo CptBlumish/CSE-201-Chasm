@@ -1,4 +1,3 @@
-
 public class Player {
 
 	public int lives;
@@ -6,6 +5,8 @@ public class Player {
 	public int viewRange;
 	public int positionX;
 	public int positionY;
+	public boolean isHiding;
+	public boolean hasGenPiece;
 	
 	// creates a player object, allowing for manipulation of it's values
 	public Player() {
@@ -14,8 +15,41 @@ public class Player {
 		this.setViewRange(2);
 		this.setPositionX(0);
 		this.setPositionY(0);
+		this.setHasGenPiece(false);
+		this.setHiding(false);
 	}
 
+
+	/**
+	 * @return the isHiding
+	 */
+	public boolean isHiding() {
+		return isHiding;
+	}
+
+
+	/**
+	 * @param isHiding the isHiding to set
+	 */
+	public void setHiding(boolean isHiding) {
+		this.isHiding = isHiding;
+	}
+
+
+	/**
+	 * @return the hasGenPiece
+	 */
+	public boolean isHasGenPiece() {
+		return hasGenPiece;
+	}
+
+
+	/**
+	 * @param hasGenPiece the hasGenPiece to set
+	 */
+	public void setHasGenPiece(boolean hasGenPiece) {
+		this.hasGenPiece = hasGenPiece;
+	}
 
 	/**
 	 * @return the viewRange
@@ -95,86 +129,60 @@ public class Player {
 	public void setPositionY(int positionY) {
 		this.positionY = positionY;
 	}
-
-	// move right on the map, fails if against the right wall
-	public void moveRight(int diff, Player p, Map map) {
-		if (diff == 1) {
-			if (p.getPositionY() == 4) {
-				System.out.println("You're against the right wall, you can't move further");
-			} else {
-				p.setPositionY(p.getPositionY() + 1);
-				map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-				map.getLayout()[p.getPositionX()][p.getPositionY() -1] = "O";
-			}
-		} else if (diff == 2) {
-			if (p.getPositionY() == 5) {
-				System.out.println("You're against the right wall, you can't move further");
-			} else {
-				p.setPositionY(p.getPositionY() + 1);
-				map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-				map.getLayout()[p.getPositionX()][p.getPositionY() -1] = "O";
-			}
-		} else if (diff == 3) {
-			if (p.getPositionY() == 6) {
-				System.out.println("You're against the right wall, you can't move further");
-			} else {
-				p.setPositionY(p.getPositionY() + 1);
-				map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-				map.getLayout()[p.getPositionX()][p.getPositionY() -1] = "O";
-			}
-		}
-	}
 	
-	// move to the left, fails if against the left wall
-	public void moveLeft(int diff, Player p, Map map) {
-		if (p.getPositionY() == 0) {
-			System.out.println("You're against the left wall, you can't move further");
+	public void moveRight(Map m) {
+		if (this.getPositionX() == m.getLayout().length - 1) {
+			System.out.println("You are against the right wall.");
 		} else {
-			p.setPositionY(p.getPositionY() - 1);
-			map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-			map.getLayout()[p.getPositionX()][p.getPositionY() + 1] = "O";
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
+			
+			m.getLayout()[this.getPositionY()][this.getPositionX() + 1].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX() + 1].getHiddenDisplay() + "P");
+			
+			this.setPositionX(this.getPositionX() + 1);
 		}
 	}
 	
-	// move up, fails if against the top wall
-	public void moveUp(int diff, Player p, Map map) {
-		if (p.getPositionX() == 0) {
-			System.out.println("You're against the top wall, you can't move further");
+	public void moveLeft(Map m) {
+		if (this.getPositionX() == 0) {
+			System.out.println("You are against the left wall.");
 		} else {
-			p.setPositionX(p.getPositionX() - 1);
-			map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-			map.getLayout()[p.getPositionX() + 1][p.getPositionY()] = "O";
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
+			
+			m.getLayout()[this.getPositionY()][this.getPositionX() - 1].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX() - 1].getHiddenDisplay() + "P");
+			
+			this.setPositionX(this.getPositionX() - 1);
 		}
 	}
 	
-	// move down, fails if against the bottom wall
-	public void moveDown(int diff, Player p, Map map) {
-		if (diff == 1) {
-			if (p.getPositionX() == 4) {
-				System.out.println("You're against the bottom wall, you can't move further");
-			} else {
-				p.setPositionX(p.getPositionX() + 1);
-				System.out.println(p.getPositionX());
-				map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-				map.getLayout()[p.getPositionX() - 1][p.getPositionY()] = "O";
-			}
-		} else if (diff == 2) {
-			if (p.getPositionX() == 5) {
-				System.out.println("You're against the right wall, you can't move further");
-			} else {
-				p.setPositionX(p.getPositionY() + 1);
-				map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-				map.getLayout()[p.getPositionX() - 1][p.getPositionY()] = "O";
-			}
-		} else if (diff == 3) {
-			if (p.getPositionX() == 6) {
-				System.out.println("You're against the right wall, you can't move further");
-			} else {
-				p.setPositionX(p.getPositionY() + 1);
-				map.getLayout()[p.getPositionX()][p.getPositionY()] = "P";
-				map.getLayout()[p.getPositionX() - 1][p.getPositionY()] = "O";
-			}
+	public void moveUp(Map m) {
+		if (this.getPositionY() == 0) {
+			System.out.println("You are against the top wall.");
+		} else {
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
+			
+			m.getLayout()[this.getPositionY() - 1][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY() - 1][this.getPositionX()].getHiddenDisplay() + "P");
+			
+			this.setPositionY(this.getPositionY() - 1);
 		}
 	}
 	
+	public void moveDown(Map m) {
+		if (this.getPositionY() == m.getLayout().length - 1) {
+			System.out.println("You are against the bottom wall.");
+		} else {
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
+			
+			m.getLayout()[this.getPositionY() + 1][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY() + 1][this.getPositionX()].getHiddenDisplay() + "P");
+			
+			this.setPositionY(this.getPositionY() + 1);
+		}
+	}
 }
