@@ -2,7 +2,7 @@ import java.awt.Point;
 import java.util.*;
 
 public class MonsterAI {
-    private final viewOfGrid grid;
+    private final GridView grid;
     private Point pos;
 
     private int movesPerTurn;
@@ -12,16 +12,17 @@ public class MonsterAI {
     private boolean chase = false;
     private Point knownLocation = null;
     private int stunTurn = 0;
-    private final Map<Point, Integer> hideSpot = new HashMap();
+    private final java.util.Map<Point, Integer> hideSpot = new java.util.HashMap<>();
     private final Random rng;
 
     public MonsterAI(GridView grid, int sx, int sy, int movesPerTurn,
                     int sightRange, double spotHider, long seed) {
         this.grid = grid;
-        this.position = new Point(sx, sy);
-        this.movePerTurns = movesPerTurn;
+        this.pos = new Point(sx, sy);
+        this.movesPerTurn = movesPerTurn;
         this.sightRange = sightRange;
-        this.hideFindBase = hideFindBase;
+        this.spotHider = spotHider;
+
         this.rng = new Random(seed);
     }
 
@@ -87,7 +88,7 @@ public class MonsterAI {
     }
 
     public void recordHideSpot(Point spot) {
-        hideSpotUse.merge(spot, 1, Integer::sum);
+        hideSpot.merge(spot, 1, Integer::sum);
     }
 
     public void scareAway() {
@@ -102,8 +103,8 @@ public class MonsterAI {
 
     // helper variables
     private double hideFindChance(Point spot) {
-        int use = hideSpotUse.getOrDefault(spot, 0);
-        return Math.min(0.95, hideFindBase * (1 + 0.35 * use));
+        int use = hideSpot.getOrDefault(spot, 0);
+        return Math.min(0.95, spotHider * (1 + 0.35 * use));
     }
 
     private boolean canSee(Point t) {
@@ -137,7 +138,7 @@ public class MonsterAI {
         }
 
         ArrayDeque<Point> q = new ArrayDeque<>();
-        Map<Point, Point> parent = new HashMap<>();
+        java.util.Map<Point, Point> parent = new java.util.HashMap<>();
         q.add(pos);
         parent.put(pos, null);
 

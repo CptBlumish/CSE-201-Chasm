@@ -16,7 +16,7 @@ public class Tile {
 		this.setHasItem(false);
 		this.setHasGeneratorPiece(false);
 		this.setHasMonster(false);
-		this.setHasPlayer(true);
+		this.setHasPlayer(false);
 		this.setHasHidingSpot(false);
 		this.setHasBeenVisited(true);
 		this.setCurrentDisplay("GP");

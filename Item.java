@@ -4,6 +4,7 @@ public class Item {
 
 	public String itemName;
 	
+	// Creates an item object, randomly selected from 5 different options
 	public Item() {
 		Random rand = new Random();
 		int num = rand.nextInt(5) + 1;
@@ -34,6 +35,12 @@ public class Item {
 		this.itemName = itemName;
 	}
 	
+	// When an item is used, each item type does a different thing
+	// Flashlight - when taking the peer action, player sees one tile further, Stacks, once per item
+	// Running Shoes - Allows the player to move one extra space before the monster does, once per item
+	// Shovel - Allows the player to create a hiding spot in the current space, once per item
+	// Medkit - Gives the player one more HP, Stacks, once per item
+	// Flare Gun - If the player would lose a life, the flare gun activates, stunning the monster and saving the life, once per item
 	public void useItem(Item i, Player p, Map m) {
 		if (i.getItemName() == "Flashlight") {
 			p.setViewRange(p.getViewRange() + 1);
@@ -42,9 +49,10 @@ public class Item {
 		} else if (i.getItemName() == "Shovel") {
 			m.getLayout()[p.getPositionY()][p.getPositionX()].setHiddenDisplay(
 					m.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay() + "H");
+			m.getLayout()[p.getPositionY()][p.getPositionX()].setCurrentDisplay(
+					m.getLayout()[p.getPositionY()][p.getPositionX()].getCurrentDisplay() + "H");
 		} else if (i.getItemName() == "Medkit") {
 			p.setLives(p.getLives() + 1);
 		}
 	}
-	
 }

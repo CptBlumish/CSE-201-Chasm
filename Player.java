@@ -131,16 +131,14 @@ public class Player {
 	}
 	
 	public void moveRight(Map m) {
-		if (this.getPositionX() == m.getLayout().length - 1) {
+		if (this.getPositionX() == m.getLayout()[0].length - 1) {
 			System.out.println("You are against the right wall.");
 		} else {
 			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
 					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
-			
-			m.getLayout()[this.getPositionY()][this.getPositionX() + 1].setCurrentDisplay(
-					m.getLayout()[this.getPositionY()][this.getPositionX() + 1].getHiddenDisplay() + "P");
-			
 			this.setPositionX(this.getPositionX() + 1);
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay() + "P");
 		}
 	}
 	
@@ -150,11 +148,9 @@ public class Player {
 		} else {
 			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
 					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
-			
-			m.getLayout()[this.getPositionY()][this.getPositionX() - 1].setCurrentDisplay(
-					m.getLayout()[this.getPositionY()][this.getPositionX() - 1].getHiddenDisplay() + "P");
-			
 			this.setPositionX(this.getPositionX() - 1);
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay() + "P");
 		}
 	}
 	
@@ -164,11 +160,9 @@ public class Player {
 		} else {
 			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
 					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
-			
-			m.getLayout()[this.getPositionY() - 1][this.getPositionX()].setCurrentDisplay(
-					m.getLayout()[this.getPositionY() - 1][this.getPositionX()].getHiddenDisplay() + "P");
-			
 			this.setPositionY(this.getPositionY() - 1);
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay() + "P");
 		}
 	}
 	
@@ -178,11 +172,11 @@ public class Player {
 		} else {
 			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
 					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay());
-			
-			m.getLayout()[this.getPositionY() + 1][this.getPositionX()].setCurrentDisplay(
-					m.getLayout()[this.getPositionY() + 1][this.getPositionX()].getHiddenDisplay() + "P");
-			
 			this.setPositionY(this.getPositionY() + 1);
+			m.getLayout()[this.getPositionY()][this.getPositionX()].setCurrentDisplay(
+					m.getLayout()[this.getPositionY()][this.getPositionX()].getHiddenDisplay() + "P");
 		}
 	}
-}
+
+	}
+
