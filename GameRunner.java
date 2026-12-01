@@ -105,6 +105,7 @@ public class GameRunner {
 					if (i.getItemName() == "Running Shoes") {
 						i.useItem(i, p, map);
 						inv.remove(i);
+						System.out.println("You slip into the running shoes, making you faster");
 						break;
 
 					}
@@ -175,6 +176,11 @@ public class GameRunner {
 			}
 			
 			System.out.println();
+			
+			if (map.layout[p.getPositionY()][p.getPositionX()].getCurrentDisplay().contains("P") == true && 
+					map.layout[p.getPositionY()][p.getPositionX()].getCurrentDisplay().contains("M") == true) {
+				p.setLives(p.getLives() - 1);
+			}
 			
 			if (p.getLives() == 0) {
 				System.out.println("The monster claws at you, finishing you off");
