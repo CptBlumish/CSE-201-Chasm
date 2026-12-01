@@ -12,7 +12,7 @@ public class Player {
 	public Player() {
 		this.setLives(3);
 		this.setMoveSpeed(1);
-		this.setViewRange(2);
+		this.setViewRange(1);
 		this.setPositionX(0);
 		this.setPositionY(0);
 		this.setHasGenPiece(false);

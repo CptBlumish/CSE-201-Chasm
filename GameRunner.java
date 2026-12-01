@@ -50,22 +50,149 @@ public class GameRunner {
 				summary();
 			} if (action.equals("move right") == true) {
 				p.moveRight(map);
+				p.setHiding(false);
 			} if (action.equals("move left") == true) {
 				p.moveLeft(map);
+				p.setHiding(false);
 			} if (action.equals("move up") == true) {
 				p.moveUp(map);
+				p.setHiding(false);
 			} if (action.equals("move down") == true) {
 				p.moveDown(map);
+				p.setHiding(false);
 			} if (action.equals("pick up") == true) {
 				if (map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().contains("I")) {
 					Item i = new Item();
 					inv.add(i);
+					System.out.println("You picked up " + i.getItemName());
+					map.getLayout()[p.getPositionY()][p.getPositionX()].setHiddenDisplay(
+							map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().replace("I", "O"));
+					map.getLayout()[p.getPositionY()][p.getPositionX()].setCurrentDisplay(
+							map.getLayout()[p.getPositionY()][p.getPositionX()].getCurrentDisplay().replace("I", "O"));
 				} else if (map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().contains("X")) {
+					if (p.hasGenPiece == true) {
+						System.out.println("Use your current generator piece first");
+					} else {
 					System.out.println("You picked up the generator piece");
 					p.setHasGenPiece(true);
+					map.getLayout()[p.getPositionY()][p.getPositionX()].setHiddenDisplay(
+							map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().replace("X", "O"));
+					map.getLayout()[p.getPositionY()][p.getPositionX()].setCurrentDisplay(
+							map.getLayout()[p.getPositionY()][p.getPositionX()].getCurrentDisplay().replace("X", "O"));
+					}
 				}
+			} if (action.equals("use piece") == true) {
+				if (map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().contains("G")) {
+					if (p.hasGenPiece == true) {
+						p.setHasGenPiece(false);
+						genProgress += 1;
+						System.out.println("The piece was added to the generator: " + genProgress + "/5 pieces returned");
+					} else {
+						System.out.println("You do not currently have a piece of the generator");
+					}
+				}
+			} if (action.equals("use flashlight") == true) {
+				for (Item i : inv) {
+					if (i.getItemName() == "Flashlight") {
+						i.useItem(i, p, map);
+						inv.remove(i);
+						break;
+
+					}
+				}
+			} if (action.equals("use running Shoes") == true) {
+				for (Item i : inv) {
+					if (i.getItemName() == "Running Shoes") {
+						i.useItem(i, p, map);
+						inv.remove(i);
+						break;
+
+					}
+				}
+			} if (action.equals("use shovel") == true) {
+				for (Item i : inv) {
+					if (i.getItemName() == "Shovel") {
+						i.useItem(i, p, map);
+						inv.remove(i);
+						System.out.println("You manage to dig out a hidding spot. The shovel breaks");
+						break;
+
+					}
+				}
+			} if (action.equals("use medkit") == true) {
+				for (Item i : inv) {
+					if (i.getItemName() == "Medkit") {
+						i.useItem(i, p, map);
+						inv.remove(i);
+						System.out.println("You patch up your wounds and feel better than ever");
+						break;
+					}
+				}
+			} if (action.equals("inventory")) {
+				for (Item i : inv) {
+					System.out.print(i.getItemName() + " ");
+				}
+			} if (action.equals("peer right") == true) {
+				for (int i = 1; i < p.getViewRange() + 1; i++) {
+					try {
+						map.getLayout()[p.getPositionY()][p.getPositionX() + i].setCurrentDisplay(
+								map.getLayout()[p.getPositionY()][p.getPositionX() + i].getHiddenDisplay());
+					} catch (Exception e) {
+					}
+				}
+			} if (action.equals("peer left") == true) {
+				for (int i = 1; i < p.getViewRange() + 1; i++) {
+					try {
+						map.getLayout()[p.getPositionY()][p.getPositionX() - i].setCurrentDisplay(
+								map.getLayout()[p.getPositionY()][p.getPositionX() - i].getHiddenDisplay());
+					} catch (Exception e) {
+					}
+				}
+			} if (action.equals("peer up") == true) {
+				for (int i = 1; i < p.getViewRange() + 1; i++) {
+					try {
+						map.getLayout()[p.getPositionY() - i][p.getPositionX()].setCurrentDisplay(
+								map.getLayout()[p.getPositionY() - i][p.getPositionX()].getHiddenDisplay());
+					} catch (Exception e) {
+					}
+				}
+			} if (action.equals("peer down") == true) {
+				for (int i = 1; i < p.getViewRange() + 1; i++) {
+					try {
+						map.getLayout()[p.getPositionY() + 1][p.getPositionX()].setCurrentDisplay(
+								map.getLayout()[p.getPositionY() + 1][p.getPositionX()].getHiddenDisplay());
+					} catch (Exception e) {
+					}
+				}
+			} if (action.equals("hide") == true) {
+				if (map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().contains("H")){
+					p.setHiding(true);
+				} else {
+					System.out.println("You can only hide in spots marked with an H");
+				}
+			} if (action.equals("wait") == true) {
+				System.out.println("The monster moves...");
 			}
-			System.out.println();		}
+			
+			System.out.println();
+			
+			if (p.getLives() == 0) {
+				System.out.println("The monster claws at you, finishing you off");
+				System.out.println("The last thing you hear is the sound of nails on rock, before it all goes dark");
+				System.out.println("... YOU LOSE ...");
+				runGame = false;
+
+			}
+			
+			if (genProgress == 5) {
+				System.out.println("The generator hums, returning to life. The lights in the elevator flash on.");
+				System.out.println("Hoping into the elevator, you rise up out of the cursed CHASM");
+				System.out.println("!!! YOU WIN !!!");
+				runGame = false;
+			}
+			
+			}
+		
 		s.close();
 	}
 
@@ -105,11 +232,12 @@ public class GameRunner {
 	
 	// tells the player of valid actions and describes what they do
 	private static void help() {
-		System.out.println("move ____: move the player in a valid direction (up, down, left, right)");
+		System.out.println("move ____: move the player in a valid direction (up, down, left, right). Monster will move when you move");
 		System.out.println("use ____: use an item you currently have (use 'use piece' at the generator to repair it when you have one)");
 		System.out.println("pick up: picks up the item in your current space. Can only carry one generator piece at a time");
 		System.out.println("inventory: lists your currently held items");
-		System.out.println("hide: if in a space with a hiding spot, hide. The monster can not find you while hiding");
+		System.out.println("hide: if in a space with a hiding spot, hide. The monster can not find you while hiding. Moving ends hiding");
+		System.out.println("wait: do nothing. The monster will move. Does not exit hiding");
 		System.out.println("peer ____: reveal what's in the next 2 spaces in a valid direction (up, down, left, right");
 	}
 	

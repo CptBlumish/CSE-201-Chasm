@@ -42,9 +42,10 @@ public class Item {
 		} else if (i.getItemName() == "Shovel") {
 			m.getLayout()[p.getPositionY()][p.getPositionX()].setHiddenDisplay(
 					m.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay() + "H");
+			m.getLayout()[p.getPositionY()][p.getPositionX()].setCurrentDisplay(
+					m.getLayout()[p.getPositionY()][p.getPositionX()].getCurrentDisplay() + "H");
 		} else if (i.getItemName() == "Medkit") {
 			p.setLives(p.getLives() + 1);
 		}
 	}
-	
 }
