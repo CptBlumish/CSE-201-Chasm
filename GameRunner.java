@@ -3,11 +3,16 @@ import java.util.Scanner;
 
 public class GameRunner {
 
-	// runs the game
+	// runs the game, also a bit of a mess
+	
+	// Actual code that is ran, everything else stems from here
 	public static void main(String[] args) {
+		
+		// makes a scanner for all user input throughout the game, and begins the start up procedure
 		Scanner s = new Scanner(System.in);
 		int diff = startUp();
 		
+		// makes the player and the map, and locates where the player is within it
 		Player p = new Player();
 		Map map = new Map(diff);
 		for (int i = 0; i < map.getLayout().length; i++) {
@@ -20,9 +25,11 @@ public class GameRunner {
             }
         }
 		
+		// general things that are needed, outside of the loop so they don't reset
 		ArrayList<Item> inv = new ArrayList<Item>();
 		int genProgress = 0;
 		
+		// Starts the actual game
 		System.out.println("The elevator crashes into the mineshaft.");
 		System.out.println("Before you lies many winding corridors, all too dark to see into.");
 		System.out.println("A nearby generator lies broken. It will need new parts if you wish to take the elevator back up.");
@@ -30,12 +37,14 @@ public class GameRunner {
 		System.out.println("But as you do, you hear a roar echoing off the stone walls. You are not alone.");
 		System.out.println("Find the missing pieces. Repair the generator. Hide from the monster.");
 		System.out.println("Escape the CHASM");
-		System.out.println("Press enter to continue...");
 		
 		System.out.println();
 		
+		// Loop that plays until the player wins or loses
 		boolean runGame = true;
 		while (runGame == true) {
+			
+			// Displays some useful information, and presents the game board. Gets what the player wants to do
 			map.displayMap();
 			System.out.println("type 'help' for a list of actions");
 			System.out.println("type 'summary' to see what everything on the map means");
@@ -44,6 +53,8 @@ public class GameRunner {
 			}
 			System.out.print("P: ");
 			String action = s.nextLine().toLowerCase();
+			
+			// Massive list of things the player can do, as seen in the help function
 			 if (action.equals("help") == true) {
 				help();
 			} if (action.equals("summary") == true) {
@@ -51,15 +62,19 @@ public class GameRunner {
 			} if (action.equals("move right") == true) {
 				p.moveRight(map);
 				p.setHiding(false);
+				p.setMoveSpeed(1);
 			} if (action.equals("move left") == true) {
 				p.moveLeft(map);
 				p.setHiding(false);
+				p.setMoveSpeed(1);
 			} if (action.equals("move up") == true) {
 				p.moveUp(map);
 				p.setHiding(false);
+				p.setMoveSpeed(1);
 			} if (action.equals("move down") == true) {
 				p.moveDown(map);
 				p.setHiding(false);
+				p.setMoveSpeed(1);
 			} if (action.equals("pick up") == true) {
 				if (map.getLayout()[p.getPositionY()][p.getPositionX()].getHiddenDisplay().contains("I")) {
 					Item i = new Item();
@@ -100,12 +115,12 @@ public class GameRunner {
 
 					}
 				}
-			} if (action.equals("use running Shoes") == true) {
+			} if (action.equals("use running shoes") == true) {
 				for (Item i : inv) {
 					if (i.getItemName() == "Running Shoes") {
 						i.useItem(i, p, map);
 						inv.remove(i);
-						System.out.println("You slip into the running shoes, making you faster");
+						System.out.println("You slip on the running shoes, giving you a short burst of speed");
 						break;
 
 					}
@@ -179,6 +194,12 @@ public class GameRunner {
 			
 			if (map.layout[p.getPositionY()][p.getPositionX()].getCurrentDisplay().contains("P") == true && 
 					map.layout[p.getPositionY()][p.getPositionX()].getCurrentDisplay().contains("M") == true) {
+				for (Item i : inv) {
+					if (i.getItemName().equals("Flare Gun")) {
+						System.out.println("You draw the flare gun as the monster aproaches, hittin it with the burning shot");
+						System.out.println("It stops, roaring and batting at the flames");
+					}
+				}
 				p.setLives(p.getLives() - 1);
 			}
 			

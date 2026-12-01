@@ -6,6 +6,7 @@ public class Map {
 
 	public Tile[][] layout;
 	
+	// makes a map for the game to occur on, map is a different size depending on difficulty
 	public Map(int diff) {
 		if (diff == 1) {
 			ArrayList<Tile> t = makeEasyMap();
@@ -63,6 +64,7 @@ public class Map {
 		this.layout = layout;
 	}
 
+	// writes out the map in a viewable format
 	public void displayMap() {
 		for (int i = 0; i < this.getLayout().length; i++) {
             for (int j = 0; j < this.getLayout()[i].length; j++) {
@@ -73,6 +75,7 @@ public class Map {
         System.out.println();
 	}
 	
+	// makes an easy difficulty map, 5 x 5
 	public ArrayList<Tile> makeEasyMap() {
 		Tile startTile = new Tile(true);
 		ArrayList<Tile> tileHold = new ArrayList<Tile>();
@@ -94,6 +97,7 @@ public class Map {
 		return tileHold;
 	}
 	
+	// makes a normal difficulty map, 6 x 6
 	public ArrayList<Tile> makeNormalMap() {
 		Tile startTile = new Tile(true);
 		ArrayList<Tile> tileHold = new ArrayList<Tile>();
@@ -115,6 +119,7 @@ public class Map {
 		return tileHold;
 	}
 	
+	// Makes a hard difficulty map, 7 x 7
 	public ArrayList<Tile> makeHardMap() {
 		Tile startTile = new Tile(true);
 		ArrayList<Tile> tileHold = new ArrayList<Tile>();
